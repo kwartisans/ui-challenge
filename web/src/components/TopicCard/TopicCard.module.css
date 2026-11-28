@@ -1,0 +1,116 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* Each category gets its own soft tint so the list is easy to scan. */
+.categoryTag {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.categoryTag[data-category='Labour'] {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.categoryTag[data-category='Land'] {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.categoryTag[data-category='Family'] {
+  background: #fdf2f8;
+  color: #be185d;
+}
+
+.categoryTag[data-category='Business'] {
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.popularBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.star {
+  color: var(--color-star);
+}
+
+.title {
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Summary is limited to 2 lines, as required by the design. */
+.summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.lawReference {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-law);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.lawIcon {
+  flex-shrink: 0;
+}
+
+.lawText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-subtle);
+  font-size: 11px;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
