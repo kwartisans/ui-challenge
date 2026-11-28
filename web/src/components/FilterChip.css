@@ -1,0 +1,23 @@
+.filter-chip {
+  flex: none;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--text-strong);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-chip--selected {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.filter-chip:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
