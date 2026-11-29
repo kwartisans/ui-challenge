@@ -1,4 +1,4 @@
-import { MOCK_TOPICS, type TopicsResponse } from '../data/mockTopics';
+import { MOCK_TOPICS, type Topic, type TopicsResponse } from '../data/mockTopics';
 
 /**
  * Base URL of the real topics endpoint. When it is not set, the app uses the
@@ -31,7 +31,28 @@ async function fetchTopicsFromApi(
     throw new Error(`Request failed with status ${response.status}`);
   }
 
-  return (await response.json()) as TopicsResponse;
+  return parseTopicsResponse(await response.json());
+}
+
+/**
+ * Checks the JSON from the server before the app trusts it, so a wrong shape
+ * fails with a clear message instead of crashing somewhere in the UI.
+ * Accepts `{ count, topics }` or a plain array of topics.
+ */
+export function parseTopicsResponse(body: unknown): TopicsResponse {
+  const topics = Array.isArray(body) ? body : getTopicsField(body);
+
+  if (!Array.isArray(topics)) {
+    throw new Error('Unexpected response format from the topics API');
+  }
+
+  return { count: topics.length, topics: topics as Topic[] };
+}
+
+function getTopicsField(body: unknown): unknown {
+  return typeof body === 'object' && body !== null && 'topics' in body
+    ? body.topics
+    : undefined;
 }
 
 /**
