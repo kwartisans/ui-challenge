@@ -46,9 +46,11 @@ src/
 2. `useTopics` returns **one** state at a time: `loading`, `error` or `success`
    (a TypeScript union, so it can never be "loading" and "error" together).
 3. The page keeps two pieces of UI state: the selected `category` and the
-   `searchText`. Search is debounced by 300 ms.
-4. `filterTopics(topics, category, debouncedSearch)` runs inside `useMemo`, so
-   it only re-runs when one of those three inputs changes.
+   `searchText`. Typing is debounced by 300 ms; clearing the search applies
+   instantly.
+4. `filterTopics(topics, category, activeSearch)` runs inside `useMemo`, so
+   it only re-runs when one of those three inputs changes. `TopicList` is
+   wrapped in `memo`, so the cards are not redrawn on every keystroke.
 
 ## Switching to the real API
 
@@ -59,7 +61,9 @@ VITE_TOPICS_API_URL=https://your-api/topics
 ```
 
 `fetchTopics()` will then call `fetch()` on that URL instead of returning the
-mock data. No component changes. Requests are cancelled with an
+mock data. No component changes. The response is checked by
+`parseTopicsResponse()`: it accepts `{ count, topics }` or a plain array, and
+throws a clear error for anything else (shown in the error state). Requests are cancelled with an
 `AbortController` when the component unmounts or the user retries.
 
 ## Decisions and assumptions
@@ -74,6 +78,9 @@ mock data. No component changes. Requests are cancelled with an
 - **Desktop layout.** Figma only shows mobile, so on wider screens the search
   moves next to the title and the cards become a responsive grid
   (1 column → 2 → 3).
+- **TypeScript strict mode** is on, so an implicit `any` fails the build.
+- **Font.** Inter is bundled with `@fontsource-variable/inter`, so the app
+  looks the same without internet.
 - **Styling.** CSS Modules + CSS variables (design tokens in `index.css`), no
   UI library, so the styles stay simple and close to the Figma values.
 - **Accessibility.** Labelled search field, chips use `aria-pressed`, the
