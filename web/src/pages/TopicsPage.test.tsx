@@ -50,8 +50,9 @@ describe('TopicsPage', () => {
     await user.type(screen.getByRole('searchbox'), 'no such topic');
     expect(await screen.findByText('No topics found')).toBeInTheDocument();
 
+    // Clearing skips the debounce, so the full list is back immediately.
     await user.click(screen.getByRole('button', { name: 'Clear filters' }));
-    expect(await screen.findByText('12 topics')).toBeInTheDocument();
+    expect(screen.getByText('12 topics')).toBeInTheDocument();
   });
 
   it('shows an error and loads again when "Try again" is clicked', async () => {

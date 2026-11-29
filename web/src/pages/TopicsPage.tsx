@@ -18,13 +18,15 @@ export function TopicsPage() {
   const [category, setCategory] = useState<CategoryFilter>('All');
   const [searchText, setSearchText] = useState('');
   const debouncedSearch = useDebouncedValue(searchText, SEARCH_DEBOUNCE_MS);
+  // Typing waits for the debounce, but clearing the search applies instantly.
+  const activeSearch = searchText === '' ? '' : debouncedSearch;
 
   const allTopics = state.status === 'success' ? state.topics : null;
 
-  // Recomputed only when the data, the category or the debounced search change.
+  // Recomputed only when the data, the category or the active search change.
   const visibleTopics = useMemo(
-    () => (allTopics ? filterTopics(allTopics, category, debouncedSearch) : []),
-    [allTopics, category, debouncedSearch],
+    () => (allTopics ? filterTopics(allTopics, category, activeSearch) : []),
+    [allTopics, category, activeSearch],
   );
 
   const clearFilters = () => {
