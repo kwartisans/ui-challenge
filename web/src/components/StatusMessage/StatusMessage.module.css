@@ -21,6 +21,11 @@
   font-size: 13px;
 }
 
+.details {
+  color: var(--color-text-subtle);
+  font-size: 11px;
+}
+
 .button {
   margin-top: var(--space-2);
   height: 36px;

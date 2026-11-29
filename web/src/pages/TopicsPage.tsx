@@ -48,6 +48,7 @@ export function TopicsPage() {
           role="alert"
           title="Couldn't load topics"
           description="Check your internet connection and try again."
+          details={state.message}
           actionLabel="Try again"
           onAction={retry}
         />

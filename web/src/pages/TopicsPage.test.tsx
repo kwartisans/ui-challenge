@@ -61,7 +61,9 @@ describe('TopicsPage', () => {
       .mockResolvedValueOnce(MOCK_TOPICS);
     render(<TopicsPage />);
 
-    expect(await screen.findByRole('alert')).toHaveTextContent("Couldn't load topics");
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent("Couldn't load topics");
+    expect(alert).toHaveTextContent('Network down');
 
     await user.click(screen.getByRole('button', { name: 'Try again' }));
 
